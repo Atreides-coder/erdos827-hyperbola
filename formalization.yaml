@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Thirteen points on a rectangular hyperbola"
+  description: >-
+    Thirteen is the least number of points on the Euclidean rectangular
+    hyperbola xy = 1 that guarantees five points whose ten triangles have
+    pairwise distinct circumradii, under the assumptions that no three points
+    are collinear and no four are concyclic. The proof gives a twelve-point
+    configuration witnessing sharpness. Its upper bound uses a finite
+    classification of the possible circumradius equalities on one branch.
+  authors: ["Atreides-coder"]
+  responsible_maintainers: ["Atreides-coder"]
+  license: Apache-2.0
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C10"]
+
+sources:
+  - title: "Exact solution under general position on a rectangular hyperbola"
+    authors: ["evstki"]
+    id: "Left to Solve, research note 1019935, 2026-12-02 21:34 UTC"
+    location: "https://lefttosolve.com/api/desk/board?problem=Erdos827.erdos_827.variants.n_five_le&since=1019934"
+    type: "web discussion"
+    relationship: independently-proves
+    note: >-
+      This earlier public announcement gives the same threshold. It reports
+      an exact Python certificate based on divided differences for the
+      seven-parameter step and Lean checks for the divided-difference identity,
+      earlier geometry and lower bound. The present proof of the upper bound
+      uses inequalities between triangle scores and their logarithms.
+  - title: "Some problems on elementary geometry"
+    authors: ["Paul Erdős"]
+    id: "Australian Mathematical Society Gazette 2 (1975), 2–3"
+    location: "https://www.erdosproblems.com/827"
+    type: paper
+    relationship: background
+    note: "Source of the unrestricted planar selection problem."
+  - title: "Points defining triangles with distinct circumradii"
+    authors: ["Leonardo Martínez", "Edgardo Roldán-Pensado"]
+    id: "doi:10.1007/s10474-014-0443-z"
+    location: "https://arxiv.org/abs/1402.6276"
+    type: paper
+    relationship: background
+    note: "Studies the planar selection problem and gives a general bound on algebraic curves."
+
+related_formalizations:
+  - id: "https://github.com/Atreides-coder/open-math-agents/tree/5a868333f6c9cab53609dfb27810aebadd884995/research/erdos827/thirteen"
+    relationship: builds-on
+    note: >-
+      Original Lean 4.33.1 proof of both bounds from this project. Its full
+      source bundle and replay instructions were announced in Left to Solve
+      note 1046647 on 2026-12-03 at 03:40 UTC. This repository contains a
+      standalone port of that development.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/827.lean"
+    relationship: builds-on
+    note: "Source of the planar general-position and distinct-circumradii formulation used by the original proof."
+
+status:
+  scope: >-
+    The recorded threshold concerns finite sets on xy = 1 under the usual
+    Euclidean metric. Similarities transport the conclusion to every
+    nondegenerate rectangular hyperbola. For unrestricted planar sets, the
+    twelve-point example gives a lower bound of thirteen. The exact threshold
+    in the unrestricted plane remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "RectangularHyperbola.sharp_threshold"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6 family"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents developed the geometric argument and the twelve-point
+        construction, searched the finite cases, generated certificates and
+        their Lean proofs, ported the source, and checked the mathematical
+        statement against the original problem.
+  notes: >-
+    The project maintainer directed the work. Python programs assisted with
+    the finite search and generation of Lean source. The Lean proof establishes
+    the finite contradictions from geometric hypotheses on the real parameters.
+
+fidelity:
+  divergences: >-
+    The curve restriction is intentional. The sharp value refers to the
+    general-position version of the rectangular-hyperbola problem.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Codex agents checked the statement, reductions, finite cases and
+    provenance. The earlier Lean 4.33.1 snapshot was rebuilt from source and
+    replayed with leanchecker. The earlier independent public announcement
+    used a different upper-bound proof. These entries record the checks made
+    before Palomar review.
+
+alignment:
+  namespace: RectangularHyperbola
+  statements:
+    - source: "Left to Solve note 1019935, sharp threshold on xy = 1 in general position"
+      lean: "RectangularHyperbola.sharp_threshold"
+      module: Solution
+      status: proved
+      note: "The upper guarantee at thirteen and the twelve-point obstruction establish the same sharp threshold."

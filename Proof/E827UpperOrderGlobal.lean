@@ -1,0 +1,80 @@
+module
+
+public import Proof.E827UpperOrderGlobalChecks
+public import Proof.E827UpperOrderGlobalSAT
+
+@[expose] public section
+
+/-! Every feasible real order model belongs to one of ten exceptional sign patterns. -/
+namespace E827Upper.Ordinary
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+theorem hard_of_world {p : Nat → Bool} {s : Nat → ℝ} (hs : World tables p s) : IsHard p := by
+  by_contra hn
+  exact RUP.no_simultaneous_blocks p
+    (soundBlock hs hn _ _ ok0)
+    (soundBlock hs hn _ _ ok1)
+    (soundBlock hs hn _ _ ok2)
+    (soundBlock hs hn _ _ ok3)
+    (soundBlock hs hn _ _ ok4)
+    (soundBlock hs hn _ _ ok5)
+    (soundBlock hs hn _ _ ok6)
+    (soundBlock hs hn _ _ ok7)
+    (soundBlock hs hn _ _ ok8)
+    (soundBlock hs hn _ _ ok9)
+    (soundBlock hs hn _ _ ok10)
+    (soundBlock hs hn _ _ ok11)
+    (soundBlock hs hn _ _ ok12)
+    (soundBlock hs hn _ _ ok13)
+    (soundBlock hs hn _ _ ok14)
+    (soundBlock hs hn _ _ ok15)
+    (soundBlock hs hn _ _ ok16)
+    (soundBlock hs hn _ _ ok17)
+    (soundBlock hs hn _ _ ok18)
+    (soundBlock hs hn _ _ ok19)
+    (soundBlock hs hn _ _ ok20)
+    (soundBlock hs hn _ _ ok21)
+    (soundBlock hs hn _ _ ok22)
+    (soundBlock hs hn _ _ ok23)
+    (soundBlock hs hn _ _ ok24)
+    (soundBlock hs hn _ _ ok25)
+    (soundBlock hs hn _ _ ok26)
+    (soundBlock hs hn _ _ ok27)
+    (soundBlock hs hn _ _ ok28)
+    (soundBlock hs hn _ _ ok29)
+    (soundBlock hs hn _ _ ok30)
+    (soundBlock hs hn _ _ ok31)
+    (soundBlock hs hn _ _ ok32)
+    (soundBlock hs hn _ _ ok33)
+    (soundBlock hs hn _ _ ok34)
+    (soundBlock hs hn _ _ ok35)
+    (soundBlock hs hn _ _ ok36)
+    (soundBlock hs hn _ _ ok37)
+    (soundBlock hs hn _ _ ok38)
+    (soundBlock hs hn _ _ ok39)
+    (soundBlock hs hn _ _ ok40)
+    (soundBlock hs hn _ _ ok41)
+    (soundBlock hs hn _ _ ok42)
+    (soundBlock hs hn _ _ ok43)
+    (soundBlock hs hn _ _ ok44)
+    (soundBlock hs hn _ _ ok45)
+    (soundBlock hs hn _ _ ok46)
+    (soundBlock hs hn _ _ ok47)
+    (soundBlock hs hn _ _ ok48)
+    (soundBlock hs hn _ _ ok49)
+    (soundBlock hs hn _ _ ok50)
+    (soundBlock hs hn _ _ ok51)
+    (soundBlock hs hn _ _ ok52)
+    (soundBlock hs hn _ _ ok53)
+    (soundBlock hs hn _ _ ok54)
+    (soundBlock hs hn _ _ ok55)
+    (soundBlock hs hn _ _ ok56)
+    (soundBlock hs hn _ _ ok57)
+    (soundBlock hs hn _ _ ok58)
+    (soundBlock hs hn _ _ ok59)
+    (soundBlock hs hn _ _ ok60)
+    (soundBlock hs hn _ _ ok61)
+    (soundBlock hs hn _ _ ok62)
+    (soundBlock hs hn _ _ ok63)
+    (soundBlock hs hn _ _ ok64)
+end E827Upper.Ordinary
