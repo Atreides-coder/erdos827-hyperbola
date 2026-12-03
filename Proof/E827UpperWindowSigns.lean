@@ -61,7 +61,7 @@ theorem noUnitFour_of_matches {x : Fin 7 → ℝ} (pos : ∀ i, 0 < x i) {m : �
   · exact h.ne
 
 /-- The four-index subsets of five labels in lexicographic order. -/
-def subQuads : List (Q 5) := [(0,1,2,3),(0,1,2,4),(0,1,3,4),(0,2,3,4),(1,2,3,4)]
+def subQuads : List (Fin 5 × Fin 5 × Fin 5 × Fin 5) := [(0,1,2,3),(0,1,2,4),(0,1,3,4),(0,2,3,4),(1,2,3,4)]
 
 private theorem sorted_mem {i j k l : Fin 5} (hi : i<j) (hj : j<k) (hk : k<l) :
     (i,j,k,l) ∈ subQuads :=

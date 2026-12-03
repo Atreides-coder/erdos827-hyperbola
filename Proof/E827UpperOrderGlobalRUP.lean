@@ -31,7 +31,6 @@ set_option maxRecDepth 50000
 set_option maxHeartbeats 0
 set_option linter.unusedVariables false
 
-open Std.Sat
 theorem no_assignment_natural : cnf.Unsat := by
   intro p
   cases h : cnf.eval p with
@@ -40,7 +39,7 @@ theorem no_assignment_natural : cnf.Unsat := by
     exfalso
     have full : ∀ c ∈ rawClauses, c.eval p = true := Array.all_eq_true_iff_forall_mem.mp h
     let P : Nat → Prop := fun i => p i = true
-    have split {a b : Array (CNF.Clause Nat)} (h : ∀ c ∈ a ++ b, c.eval p = true) :
+    have split {a b : Array (ListClause Nat)} (h : ∀ c ∈ a ++ b, c.eval p = true) :
         (∀ c ∈ a, c.eval p = true) ∧ (∀ c ∈ b, c.eval p = true) :=
       ⟨fun c hc => h c (Array.mem_append.mpr (.inl hc)),fun c hc => h c (Array.mem_append.mpr (.inr hc))⟩
     obtain ⟨pre64,block64⟩ := split (b := rawClausesBlock64) full

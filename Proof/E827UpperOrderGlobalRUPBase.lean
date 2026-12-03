@@ -11,18 +11,17 @@ set_option maxRecDepth 50000
 set_option maxHeartbeats 0
 set_option linter.unusedVariables false
 
-open Std.Sat
-def asImp (p : Nat → Bool) : CNF.Clause Nat → Prop
+def asImp (p : Nat → Bool) : ListClause Nat → Prop
   | [] => False
   | (i,true)::cs => (¬ p i = true) → asImp p cs
   | (i,false)::cs => (p i = true) → asImp p cs
 
-theorem ofEval {p : Nat → Bool} {c : CNF.Clause Nat} (h : c.eval p = true) : asImp p c := by
+theorem ofEval {p : Nat → Bool} {c : ListClause Nat} (h : c.eval p = true) : asImp p c := by
   induction c with
   | nil => simp at h
   | cons l cs ih =>
     rcases l with ⟨i, b⟩
-    cases b <;> intro hi <;> apply ih <;> simpa [CNF.Clause.eval_cons,hi] using h
+    cases b <;> intro hi <;> apply ih <;> simpa [ListClause.eval_cons,hi] using h
 
 theorem baseB0 (p : Nat → Bool) (h : ∀ c ∈ rawClausesBlock0, c.eval p = true) :
     B0 (fun i => p i = true) := by

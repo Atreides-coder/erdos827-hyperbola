@@ -49,7 +49,8 @@ private def sortedTri (a b c : Fin 7) : Triple :=
   (min a (min b c), max (min a b) (min (max a b) c), max a (max b c))
 
 private def code (i j k : Fin 7) := triples.idxOf (sortedTri i j k)
-private def decode (n : Nat) := triples[n]!
+/-- The triangle assigned to a node in the order certificate. -/
+def decode (n : Nat) := triples[n]!
 
 private def same3 (u v : Triple) : Prop :=
   u=v ∨ u=(v.1,v.2.2,v.2.1) ∨ u=(v.2.1,v.1,v.2.2) ∨

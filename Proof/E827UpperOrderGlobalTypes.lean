@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Data.Real.Basic
-public import Std.Sat.CNF.Basic
+public import Proof.E827UpperOrderClause
 
 @[expose] public section
 
@@ -11,7 +11,7 @@ namespace E827Upper.Ordinary
 abbrev Lit := Nat × Bool
 abbrev Edge := Nat × Nat × Bool
 abbrev Tagged := Lit × Edge
-abbrev Clause := Std.Sat.CNF.Clause Nat
+abbrev Clause := ListClause Nat
 
 def edgeHolds (s : Nat → ℝ) (e : Edge) : Prop :=
   if e.2.2 then s e.1 < s e.2.1 else s e.1 ≤ s e.2.1
